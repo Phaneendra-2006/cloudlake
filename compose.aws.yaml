@@ -1,0 +1,58 @@
+name: cloudlake-s3
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD:?}
+      MYSQL_DATABASE: cloudlake
+      MYSQL_USER: lake
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/mysql
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports: ["127.0.0.1:3329:3306"]
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 4s
+      retries: 30
+  api: &api
+    image: cloudlake-s3-api
+    build: backend
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      BUCKET: ${LAKE_BUCKET:?}
+      AWS_DEFAULT_REGION: ${LAKE_REGION:?}
+      AWS_ACCESS_KEY_ID: ${LAKE_KEY:?}
+      AWS_SECRET_ACCESS_KEY: ${LAKE_SECRET:?}
+      AWS_SESSION_TOKEN: ${LAKE_TOKEN:?}
+      AWS_EC2_METADATA_DISABLED: "true"
+    depends_on:
+      mysql: {condition: service_healthy}
+    command: sh -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://localhost:8000/health')"]
+      interval: 60s
+      start_period: 45s
+      start_interval: 4s
+      retries: 3
+    restart: unless-stopped
+  worker:
+    <<: *api
+    command: python worker.py
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import os,time; assert time.time()-os.stat('/tmp/cloudlake-worker').st_mtime < 600"]
+      interval: 30s
+      start_period: 30s
+      start_interval: 4s
+      retries: 3
+  web:
+    image: cloudlake-s3-web
+    build: frontend
+    ports: ["127.0.0.1:8229:80"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  db:

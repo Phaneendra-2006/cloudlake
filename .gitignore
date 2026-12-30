@@ -1,0 +1,15 @@
+.env
+.env.s3
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.log
+.ruff_cache/
+.venv/
+*.zip
+*.pem
+*.key
+.env.*
+!.env.example
+portfolio/function.js

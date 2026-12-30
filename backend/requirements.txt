@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+pymysql[rsa]
+pyiceberg[pyarrow]>=0.10
+duckdb
+boto3
+sqlglot
+argon2-cffi
+pyjwt
+python-multipart
+pytest
+httpx
