@@ -1,0 +1,125 @@
+order_id,customer_id,product,category,amount,quantity,city,order_date,payment_status
+ORD-1001,C1,Monitor,Electronics,249,2,Pune,2026-01-02,Paid
+ORD-1002,C2,Desk lamp,Home,398,3,Chennai,2026-01-03,Paid
+ORD-1003,C3,Headphones,Electronics,547,1,Delhi,2026-01-04,Paid
+ORD-1004,C4,Webcam,Electronics,696,2,Mumbai,2026-01-05,Paid
+ORD-1005,C5,Keyboard,Electronics,845,3,Bengaluru,2026-01-06,Paid
+ORD-1006,C6,Monitor,Electronics,994,1,Hyderabad,2026-01-07,Paid
+ORD-1007,C7,Desk lamp,Home,1143,2,Pune,2026-01-08,Pending
+ORD-1008,C8,Headphones,Electronics,1292,3,Chennai,2026-01-09,Paid
+ORD-1009,C9,Webcam,Electronics,1441,1,Delhi,2026-01-10,Paid
+ORD-1010,C10,Keyboard,Electronics,1590,2,Mumbai,2026-01-11,Paid
+ORD-1011,C11,Monitor,Electronics,1739,3,Bengaluru,2026-01-12,Paid
+ORD-1012,C12,Desk lamp,Home,1888,1,Hyderabad,2026-01-13,Paid
+ORD-1013,C13,Headphones,Electronics,2037,2,Pune,2026-01-14,Refunded
+ORD-1014,C14,Webcam,Electronics,2186,3,Chennai,2026-01-15,Pending
+ORD-1015,C15,Keyboard,Electronics,2335,1,Delhi,2026-01-16,Paid
+ORD-1016,C16,Monitor,Electronics,2484,2,Mumbai,2026-01-17,Paid
+ORD-1017,C17,Desk lamp,Home,2633,3,Bengaluru,2026-01-18,Paid
+ORD-1018,C18,Headphones,Electronics,2782,1,Hyderabad,2026-01-19,Paid
+ORD-1019,C19,Webcam,Electronics,2931,2,Pune,2026-01-20,Paid
+ORD-1020,C20,Keyboard,Electronics,3080,3,Chennai,2026-01-01,Paid
+ORD-1021,C21,Monitor,Electronics,3229,1,Delhi,2026-02-02,Pending
+ORD-1022,C22,Desk lamp,Home,3378,2,Mumbai,2026-02-03,Paid
+ORD-1023,C23,Headphones,Electronics,3527,3,Bengaluru,2026-02-04,Paid
+ORD-1024,C24,Webcam,Electronics,3676,1,Hyderabad,2026-02-05,Paid
+ORD-1025,C25,Keyboard,Electronics,3825,2,Pune,2026-02-06,Paid
+ORD-1026,C26,Monitor,Electronics,3974,3,Chennai,2026-02-07,Refunded
+ORD-1027,C27,Desk lamp,Home,4123,1,Delhi,2026-02-08,Paid
+ORD-1028,C28,Headphones,Electronics,4272,2,Mumbai,2026-02-09,Pending
+ORD-1029,C29,Webcam,Electronics,4421,3,Bengaluru,2026-02-10,Paid
+ORD-1030,C30,Keyboard,Electronics,4570,1,Hyderabad,2026-02-11,Paid
+ORD-1031,C31,Monitor,Electronics,4719,2,Pune,2026-02-12,Paid
+ORD-1032,C32,Desk lamp,Home,4868,3,Chennai,2026-02-13,Paid
+ORD-1033,C33,Headphones,Electronics,5017,1,Delhi,2026-02-14,Paid
+ORD-1034,C34,Webcam,Electronics,5166,2,Mumbai,2026-02-15,Paid
+ORD-1035,C35,Keyboard,Electronics,5315,3,Bengaluru,2026-02-16,Pending
+ORD-1036,C36,Monitor,Electronics,5464,1,Hyderabad,2026-02-17,Paid
+ORD-1037,C37,Desk lamp,Home,113,2,Pune,2026-02-18,Paid
+ORD-1038,C0,Headphones,Electronics,262,3,Chennai,2026-02-19,Paid
+ORD-1039,C1,Webcam,Electronics,411,1,Delhi,2026-02-20,Refunded
+ORD-1040,C2,Keyboard,Electronics,560,2,Mumbai,2026-02-01,Paid
+ORD-1041,C3,Monitor,Electronics,709,3,Bengaluru,2026-03-02,Paid
+ORD-1042,C4,Desk lamp,Home,858,1,Hyderabad,2026-03-03,Pending
+ORD-1043,C5,Headphones,Electronics,1007,2,Pune,2026-03-04,Paid
+ORD-1044,C6,Webcam,Electronics,1156,3,Chennai,2026-03-05,Paid
+ORD-1045,C7,Keyboard,Electronics,1305,1,Delhi,2026-03-06,Paid
+ORD-1046,C8,Monitor,Electronics,1454,2,Mumbai,2026-03-07,Paid
+ORD-1047,C9,Desk lamp,Home,1603,3,Bengaluru,2026-03-08,Paid
+ORD-1048,C10,Headphones,Electronics,1752,1,Hyderabad,2026-03-09,Paid
+ORD-1049,C11,Webcam,Electronics,1901,2,Pune,2026-03-10,Pending
+ORD-1050,C12,Keyboard,Electronics,2050,3,Chennai,2026-03-11,Paid
+ORD-1051,C13,Monitor,Electronics,2199,1,Delhi,2026-03-12,Paid
+ORD-1052,C14,Desk lamp,Home,2348,2,Mumbai,2026-03-13,Refunded
+ORD-1053,C15,Headphones,Electronics,2497,3,Bengaluru,2026-03-14,Paid
+ORD-1054,C16,Webcam,Electronics,2646,1,Hyderabad,2026-03-15,Paid
+ORD-1055,C17,Keyboard,Electronics,2795,2,Pune,2026-03-16,Paid
+ORD-1056,C18,Monitor,Electronics,2944,3,Chennai,2026-03-17,Pending
+ORD-1057,C19,Desk lamp,Home,3093,1,Delhi,2026-03-18,Paid
+ORD-1058,C20,Headphones,Electronics,3242,2,Mumbai,2026-03-19,Paid
+ORD-1059,C21,Webcam,Electronics,3391,3,Bengaluru,2026-03-20,Paid
+ORD-1060,C22,Keyboard,Electronics,3540,1,Hyderabad,2026-03-01,Paid
+ORD-1061,C23,Monitor,Electronics,3689,2,Pune,2026-04-02,Paid
+ORD-1062,C24,Desk lamp,Home,3838,3,Chennai,2026-04-03,Paid
+ORD-1063,C25,Headphones,Electronics,3987,1,Delhi,2026-04-04,Pending
+ORD-1064,C26,Webcam,Electronics,4136,2,Mumbai,2026-04-05,Paid
+ORD-1065,C27,Keyboard,Electronics,4285,3,Bengaluru,2026-04-06,Refunded
+ORD-1066,C28,Monitor,Electronics,4434,1,Hyderabad,2026-04-07,Paid
+ORD-1067,C29,Desk lamp,Home,4583,2,Pune,2026-04-08,Paid
+ORD-1068,C30,Headphones,Electronics,4732,3,Chennai,2026-04-09,Paid
+ORD-1069,C31,Webcam,Electronics,4881,1,Delhi,2026-04-10,Paid
+ORD-1070,C32,Keyboard,Electronics,5030,2,Mumbai,2026-04-11,Pending
+ORD-1071,C33,Monitor,Electronics,5179,3,Bengaluru,2026-04-12,Paid
+ORD-1072,C34,Desk lamp,Home,5328,1,Hyderabad,2026-04-13,Paid
+ORD-1073,C35,Headphones,Electronics,5477,2,Pune,2026-04-14,Paid
+ORD-1074,C36,Webcam,Electronics,126,3,Chennai,2026-04-15,Paid
+ORD-1075,C37,Keyboard,Electronics,275,1,Delhi,2026-04-16,Paid
+ORD-1076,C0,Monitor,Electronics,424,2,Mumbai,2026-04-17,Paid
+ORD-1077,C1,Desk lamp,Home,573,3,Bengaluru,2026-04-18,Pending
+ORD-1078,C2,Headphones,Electronics,722,1,Hyderabad,2026-04-19,Refunded
+ORD-1079,C3,Webcam,Electronics,871,2,Pune,2026-04-20,Paid
+ORD-1080,C4,Keyboard,Electronics,1020,3,Chennai,2026-04-01,Paid
+ORD-1081,C5,Monitor,Electronics,1169,1,Delhi,2026-05-02,Paid
+ORD-1082,C6,Desk lamp,Home,1318,2,Mumbai,2026-05-03,Paid
+ORD-1083,C7,Headphones,Electronics,1467,3,Bengaluru,2026-05-04,Paid
+ORD-1084,C8,Webcam,Electronics,1616,1,Hyderabad,2026-05-05,Pending
+ORD-1085,C9,Keyboard,Electronics,1765,2,Pune,2026-05-06,Paid
+ORD-1086,C10,Monitor,Electronics,1914,3,Chennai,2026-05-07,Paid
+ORD-1087,C11,Desk lamp,Home,2063,1,Delhi,2026-05-08,Paid
+ORD-1088,C12,Headphones,Electronics,2212,2,Mumbai,2026-05-09,Paid
+ORD-1089,C13,Webcam,Electronics,2361,3,Bengaluru,2026-05-10,Paid
+ORD-1090,C14,Keyboard,Electronics,2510,1,Hyderabad,2026-05-11,Paid
+ORD-1091,C15,Monitor,Electronics,2659,2,Pune,2026-05-12,Refunded
+ORD-1092,C16,Desk lamp,Home,2808,3,Chennai,2026-05-13,Paid
+ORD-1093,C17,Headphones,Electronics,2957,1,Delhi,2026-05-14,Paid
+ORD-1094,C18,Webcam,Electronics,3106,2,Mumbai,2026-05-15,Paid
+ORD-1095,C19,Keyboard,Electronics,3255,3,Bengaluru,2026-05-16,Paid
+ORD-1096,C20,Monitor,Electronics,3404,1,Hyderabad,2026-05-17,Paid
+ORD-1097,C21,Desk lamp,Home,3553,2,Pune,2026-05-18,Paid
+ORD-1098,C22,Headphones,Electronics,3702,3,Chennai,2026-05-19,Pending
+ORD-1099,C23,Webcam,Electronics,3851,1,Delhi,2026-05-20,Paid
+ORD-1100,C24,Keyboard,Electronics,4000,2,Mumbai,2026-05-01,Paid
+ORD-1101,C25,Monitor,Electronics,4149,3,Bengaluru,2026-06-02,Paid
+ORD-1102,C26,Desk lamp,Home,4298,1,Hyderabad,2026-06-03,Paid
+ORD-1103,C27,Headphones,Electronics,4447,2,Pune,2026-06-04,Paid
+ORD-1104,C28,Webcam,Electronics,4596,3,Chennai,2026-06-05,Refunded
+ORD-1105,C29,Keyboard,Electronics,4745,1,Delhi,2026-06-06,Pending
+ORD-1106,C30,Monitor,Electronics,4894,2,Mumbai,2026-06-07,Paid
+ORD-1107,C31,Desk lamp,Home,5043,3,Bengaluru,2026-06-08,Paid
+ORD-1108,C32,Headphones,Electronics,5192,1,Hyderabad,2026-06-09,Paid
+ORD-1109,C33,Webcam,Electronics,5341,2,Pune,2026-06-10,Paid
+ORD-1110,C34,Keyboard,Electronics,5490,3,Chennai,2026-06-11,Paid
+ORD-1111,C35,Monitor,Electronics,139,1,Delhi,2026-06-12,Paid
+ORD-1112,C36,Desk lamp,Home,288,2,Mumbai,2026-06-13,Pending
+ORD-1113,C37,Headphones,Electronics,437,3,Bengaluru,2026-06-14,Paid
+ORD-1114,C0,Webcam,Electronics,586,1,Hyderabad,2026-06-15,Paid
+ORD-1115,C1,Keyboard,Electronics,735,2,Pune,2026-06-16,Paid
+ORD-1116,C2,Monitor,Electronics,884,3,Chennai,2026-06-17,Paid
+ORD-1117,C3,Desk lamp,Home,1033,1,Delhi,2026-06-18,Refunded
+ORD-1118,C4,Headphones,Electronics,1182,2,Mumbai,2026-06-19,Paid
+ORD-1119,C5,Webcam,Electronics,1331,3,Bengaluru,2026-06-20,Pending
+ORD-1120,C6,Keyboard,Electronics,1480,1,Hyderabad,2026-06-01,Paid
+ORD-1001,C1,Monitor,Electronics,249,2,Pune,2026-01-02,Paid
+ORD-1002,C2,Desk lamp,Home,398,3,Chennai,2026-01-03,Paid
+ORD-1003,C3,Headphones,Electronics,547,1,,2026-01-04,Paid
+ORD-1004,C4,Webcam,Electronics,-5,2,Mumbai,2026-01-05,Paid
