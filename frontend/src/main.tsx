@@ -1,4 +1,6 @@
+/// <reference types="vite/client" />
 import { useState, useEffect } from "react";
+const portfolio = import.meta.env.MODE === "portfolio";
 import { createRoot } from "react-dom/client";
 import {
   Layers3,
@@ -97,7 +99,11 @@ function Ranking({ title, rows }: { title: string; rows: any[] }) {
   );
 }
 function App() {
-  const [auth, A] = useState<any>(JSON.parse(sessionStorage.auth || "null")),
+  const [auth, A] = useState<any>(
+      portfolio
+        ? { user: { name: "Demo", role: "admin", id: 1 } }
+        : JSON.parse(sessionStorage.auth || "null"),
+    ),
     [register, R] = useState(false),
     [error, E] = useState(""),
     [busy, B] = useState(false);
@@ -127,10 +133,13 @@ function App() {
     edit =
       admin || (auth?.user.role === "editor" && auth.user.id === ds?.owner);
   function logout() {
+    if (portfolio) return location.reload();
     sessionStorage.removeItem("auth");
     location.reload();
   }
   async function api(url: string, body?: any, method = body ? "POST" : "GET") {
+    if (portfolio)
+      return (await import("./sandbox")).request(url, body, method);
     const form = body instanceof FormData;
     const res = await fetch("/api/" + url, {
       method,
@@ -334,12 +343,19 @@ function App() {
           })}
         </nav>
         <footer>
-          <a href="/docs" target="_blank">
-            API documentation ↗
+          <a
+            href={
+              portfolio
+                ? "https://github.com/Phaneendra-2006/cloudlake"
+                : "/docs"
+            }
+            target="_blank"
+          >
+            {portfolio ? "Project on GitHub ↗" : "API documentation ↗"}
           </a>
           <button onClick={logout}>
             <LogOut size={17} />
-            {auth.user.name} · {auth.user.role}
+            {portfolio ? "Reset demo" : auth.user.name + " · " + auth.user.role}
           </button>
         </footer>
       </aside>
@@ -368,11 +384,26 @@ function App() {
             </button>
           </div>
         </header>
+        {portfolio && (
+          <div className="mb-5 p-3 rounded-lg bg-teal-50 text-teal-900 text-sm">
+            Interactive demo · SQLite in your browser. Uploads, versions, roles
+            and feedback reset on reload. Use sample data only.{" "}
+            <a
+              className="underline"
+              href="https://github.com/Phaneendra-2006/cloudlake/blob/main/backend/sales.csv"
+            >
+              Sample CSV ↗
+            </a>
+          </div>
+        )}
         {alert}
         {ds && (
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <code>{detail.table}</code>
-            <em>{detail.storage}{detail.region && " · " + detail.region}</em>
+            <em>
+              {detail.storage}
+              {detail.region && " · " + detail.region}
+            </em>
             <em>{ds.source}</em>
             <em>{run?.status}</em>
             {head && (
@@ -486,8 +517,11 @@ function App() {
               <section>
                 <h2>Import sales</h2>
                 <p>
-                  CSV or JSON array · 10 MiB maximum ·{" "}
-                  <a href="/api/sample">Download template</a>
+                  CSV or JSON array ·{" "}
+                  {portfolio ? "2 MB, 5000 rows" : "10 MiB maximum"} ·{" "}
+                  <a href={portfolio ? "./sales.csv" : "/api/sample"} download>
+                    Download template
+                  </a>
                 </p>
                 <input
                   type="file"

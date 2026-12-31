@@ -2,15 +2,17 @@
 
 **A sales lakehouse with Apache Iceberg, Amazon S3 and DuckDB**
 
-[**Open the interactive demo ↗**](https://d25wsfjm6sj6ic.cloudfront.net/) · [Architecture and ER diagram](docs/design.md) · [Test results](evidence/report.md) · [Run locally](#run-locally)
+[**Open the six-screen workspace ↗**](https://phaneendra-2006.github.io/cloudlake/) · [Architecture and ER diagram](docs/design.md) · [Test results](evidence/report.md) · [Run locally](#run-locally)
 
 What happens to a revenue report when someone corrects an order after the month closes? CloudLake lets an analyst query the original and corrected versions of the same dataset. A separate ingestion worker validates each batch before publishing it, so a bad replacement leaves the last successful snapshot available.
 
-[![CloudLake portfolio dashboard showing paid revenue, monthly sales and product rankings](evidence/portfolio.png)](https://d25wsfjm6sj6ic.cloudfront.net/)
+[![CloudLake workspace showing six sections and sales analytics](evidence/workspace.png)](https://phaneendra-2006.github.io/cloudlake/)
 
-**Try it in 30 seconds.** Open the demo, select **Corrected** under **Order version**, then filter by **Pune**. Order `ORD-1001` changes from ₹249 to ₹999. The six-city total rises by ₹750, from ₹253,055 to ₹253,805. Select **Restored** to reverse the change.
+**Try the workspace.** Run the starter query in **SQL workspace**. In **Snapshots**, change `ORD-1001` to ₹999 and confirm. **Overview** now shows ₹253,805. Choose **v1** to see the original ₹253,055. In **Data & quality**, download the CSV template and import it to inspect rejected rows. Review **Operations** and try a role change under **Access**.
 
-The public [CloudFront demo](portfolio/) replays synthetic data in the browser without signing in. The full application below runs real uploads, SQL queries and Iceberg commits. It supports local S3-compatible storage and a private Amazon S3 bucket.
+The [public workspace](https://phaneendra-2006.github.io/cloudlake/) uses the same React screens with browser-local SQLite, in-memory versions and simulated access controls. Reloading resets changes. Only use sample data. The [AWS CloudFront dashboard](https://d25wsfjm6sj6ic.cloudfront.net/) is a separate, lightweight sales replay.
+
+Run the full stack below for FastAPI authentication, server-side permissions, DuckDB queries and persistent Iceberg commits on local object storage or private Amazon S3. For the Pages build, run `npm ci` and `npm run build -- --mode portfolio --base /cloudlake/` in `frontend`, then copy `backend/sales.csv` into `frontend/dist` as the example download. The published files live on the `gh-pages` branch.
 
 ## Architecture
 
@@ -109,7 +111,7 @@ docker compose exec -T api python monitor.py
 
 ## Application screenshots
 
-These captures show the authenticated application. The public demo above uses a separate interface.
+These captures show the authenticated application. The public workspace opens the same screens in demo mode.
 
 | S3-backed sales dashboard | SQL workspace |
 | --- | --- |
@@ -119,4 +121,4 @@ These captures show the authenticated application. The public demo above uses a 
 
 The full stack targets a trusted environment with a single worker and sales files up to 10 MiB. Uploads replace a dataset in full after validation. SQL is restricted to one authorized table and at most 250 result rows. Keep the registration endpoint and database private. Before hosting the backend publicly, replace first-user enrollment, isolate query workloads and rehearse backup restoration.
 
-[Operations and recovery](docs/runbook.md) · [S3 deployment](docs/aws.md) · [Public demo source](portfolio/index.html)
+[Operations and recovery](docs/runbook.md) · [S3 deployment](docs/aws.md) · [Workspace demo adapter](frontend/src/sandbox.ts) · [CloudFront source](portfolio/index.html)
